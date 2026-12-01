@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Ronian Dave Masadre with questions or feedback about the file utility hub.">
+    <title>Contact | Ronian Dave Masadre</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="site.js" defer></script>
+</head>
+<body>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header id="top">
+        <h1>Ronian Dave Masadre</h1>
+        <p>Student, aspiring web developer, and builder of handy file tools.</p>
+
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="tools.html">Tools</a></li>
+                <li><a href="schedule.html">Schedule</a></li>
+                <li><a href="contact.html" aria-current="page">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+
+        <section aria-labelledby="contact-heading">
+            <h2 id="contact-heading">Contact &amp; File Upload</h2>
+            <p>Send me a message or a question about the tools. Fields marked as required must be completed.</p>
+
+            <form action="#" method="post" enctype="multipart/form-data">
+
+                <fieldset>
+                    <legend>Your Details</legend>
+
+                    <p>
+                        <label for="full-name">Full name (required)</label>
+                        <input
+                            type="text"
+                            id="full-name"
+                            name="full_name"
+                            required
+                            minlength="2"
+                            maxlength="80"
+                            autocomplete="name"
+                            placeholder="Jane Dela Cruz">
+                    </p>
+
+                    <p>
+                        <label for="email">Email address (required)</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            autocomplete="email"
+                            placeholder="jane@example.com">
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Tool Selection</legend>
+
+                    <p>
+                        <label for="tool-choice">Which tool is this about? (required)</label>
+                        <select id="tool-choice" name="tool_choice" required>
+                            <option value="">Select a tool</option>
+                            <option value="pdf-to-word">PDF to Word</option>
+                            <option value="word-to-pdf">Word to PDF</option>
+                            <option value="image-compress">Image Size Compression</option>
+                            <option value="file-compress">General File Compression</option>
+                            <option value="video-compress">Video Size Compression</option>
+                            <option value="other">Other / General Inquiry</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label for="file-upload">Attach a file (optional)</label>
+                        <input
+                            type="file"
+                            id="file-upload"
+                            name="file_upload"
+                            accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.zip">
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Preferred Reply Method (required)</legend>
+
+                    <p class="choice">
+                        <input type="radio" id="reply-email" name="reply_method" value="email" required>
+                        <label for="reply-email">Email</label>
+                    </p>
+                    <p class="choice">
+                        <input type="radio" id="reply-download" name="reply_method" value="download-link">
+                        <label for="reply-download">Secure download link</label>
+                    </p>
+                    <p class="choice">
+                        <input type="radio" id="reply-none" name="reply_method" value="no-reply">
+                        <label for="reply-none">No reply needed</label>
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Your Message</legend>
+
+                    <p>
+                        <label for="message">Message (required, at least 10 characters)</label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="6"
+                            cols="40"
+                            required
+                            minlength="10"
+                            maxlength="1000"
+                            placeholder="Tell me what you need help with."></textarea>
+                    </p>
+                </fieldset>
+
+                <p class="form-actions">
+                    <button type="submit">Send Message</button>
+                    <button type="reset">Clear Form</button>
+                </p>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Ronian Dave Masadre. All rights reserved.</p>
+        <address>
+         Email: <a href="mailto:mroniandave@gmail.com">mroniandave@gmail.com</a>
+        </address>
+        <p><a href="#top">Back to top</a></p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ronian Dave Masadre's Web Programming project: a browser-based file utility hub, built three ways.">
+    <title>File Utility Hub | Ronian Dave Masadre</title>
+    <style>
+      :root {
+        --ink: #1c1a17;
+        --cream: #faf6ea;
+        --paper: #f3ebdc;
+        --rust: #b83a1b;
+        --forest: #1f4a3d;
+        --gold: #f2c14e;
+        --amber: #a97a0f;
+        --muted: #5d564b;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: "Segoe UI", system-ui, Arial, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--cream);
+        font-family: var(--sans);
+        line-height: 1.6;
+      }
+
+      a { color: inherit; }
+
+      .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+      /* ---------- header ---------- */
+      .topbar { background: var(--ink); border-bottom: 5px solid var(--rust); }
+
+      .topbar .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 0;
+      }
+
+      .brand {
+        color: var(--cream);
+        font-family: var(--serif);
+        font-size: 20px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .nav-link {
+        padding: 8px 16px;
+        border: 2px solid var(--gold);
+        color: var(--ink);
+        background: var(--gold);
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background .15s ease, color .15s ease;
+      }
+
+      .nav-link:hover { background: transparent; color: var(--gold); }
+
+      /* ---------- banner ---------- */
+      .banner {
+        background: var(--forest);
+        border-bottom: 5px solid var(--rust);
+        color: var(--cream);
+      }
+
+      .banner .wrap { padding: 60px 0 52px; }
+
+      .banner h1 {
+        max-width: 12em;
+        margin: 0 0 16px;
+        font-family: var(--serif);
+        font-size: clamp(40px, 6.5vw, 72px);
+        line-height: 1.03;
+      }
+
+      .banner p { max-width: 38em; margin: 0 0 28px; font-size: 18px; color: #d9e6df; }
+
+      .chips { display: flex; flex-wrap: wrap; gap: 12px 14px; margin: 0; padding: 0; list-style: none; }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 16px;
+        border: 2px solid var(--ink);
+        color: var(--ink);
+        background: var(--cream);
+        box-shadow: 4px 4px 0 var(--ink);
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+      }
+
+      .chip small {
+        padding: 1px 7px;
+        color: var(--cream);
+        background: var(--rust);
+        font-size: 11px;
+        letter-spacing: .05em;
+      }
+
+      .chip:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); background: var(--gold); }
+
+      /* ---------- versions ---------- */
+      main { padding: 56px 0 64px; }
+
+      .section-head { max-width: 44em; margin-bottom: 32px; }
+
+      .section-head h2 {
+        display: inline-block;
+        margin: 0 0 12px;
+        padding-bottom: 8px;
+        border-bottom: 4px solid var(--rust);
+        font-family: var(--serif);
+        font-size: 34px;
+        line-height: 1.15;
+      }
+
+      .section-head p { margin: 0; font-size: 17px; color: var(--muted); }
+
+      .versions {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 30px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .version {
+        display: flex;
+        flex-direction: column;
+        padding: 24px 24px 26px;
+        border: 2px solid var(--ink);
+        background: var(--paper);
+        box-shadow: 7px 7px 0 var(--accent);
+      }
+
+      .versions li:nth-child(1) { --accent: var(--rust); }
+      .versions li:nth-child(2) { --accent: var(--forest); }
+      .versions li:nth-child(3) { --accent: var(--amber); }
+
+      .version h3 { margin: 0 0 2px; font-family: var(--serif); font-size: 26px; line-height: 1.15; }
+      .version .adds { margin: 0 0 12px; color: var(--accent); font-weight: 700; }
+      .version p { margin: 0 0 24px; font-size: 15px; }
+
+      .go {
+        align-self: flex-start;
+        margin-top: auto;
+        padding: 12px 22px;
+        color: var(--cream);
+        background: var(--rust);
+        box-shadow: 4px 4px 0 var(--ink);
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform .12s ease, box-shadow .12s ease;
+      }
+
+      .go:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+      .go:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+
+      .go:focus-visible, .nav-link:focus-visible, .chip:focus-visible, .brand:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 4px;
+      }
+
+      main .go:focus-visible, main .chip:focus-visible { outline-color: var(--forest); }
+
+      .note { max-width: 44em; margin: 40px 0 0; color: var(--muted); font-size: 14px; }
+
+      /* ---------- footer ---------- */
+      footer { padding: 22px 0 28px; background: var(--ink); color: #b9b2a4; font-size: 14px; }
+      footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
+
+      /* ---------- responsive ---------- */
+      @media (max-width: 920px) {
+        .versions { grid-template-columns: 1fr; max-width: 540px; }
+      }
+
+      @media (max-width: 560px) {
+        .banner .wrap { padding: 40px 0 36px; }
+        .nav-link { padding: 7px 12px; font-size: 13px; }
+        .version { box-shadow: 5px 5px 0 var(--accent); padding: 20px 20px 22px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap">
+        <a class="brand" href="index.html">Ronian Dave Masadre</a>
+        <a class="nav-link" href="with%20javascript/tools.html">Open the tools</a>
+      </div>
+    </header>
+
+    <section class="banner" aria-labelledby="page-title">
+      <div class="wrap">
+        <h1 id="page-title">File Utility Hub</h1>
+        <p>Student, aspiring web developer, and builder of handy file tools. This is my Web Programming project, built three times: HTML only, then CSS, then JavaScript.</p>
+        <ul class="chips" aria-label="Tools in the hub">
+          <li><a class="chip" href="with%20javascript/tools.html">PDF to Word <small>PDF</small></a></li>
+          <li><a class="chip" href="with%20javascript/tools.html">Word to PDF <small>DOCX</small></a></li>
+          <li><a class="chip" href="with%20javascript/tools.html">Image size compression <small>IMG</small></a></li>
+          <li><a class="chip" href="with%20javascript/tools.html">General file compression <small>ZIP</small></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <main class="wrap">
+      <div class="section-head">
+        <h2>Pick a version</h2>
+        <p>The same project at three stages. Press a button to open it.</p>
+      </div>
+
+      <ul class="versions">
+        <li class="version">
+          <h3>HTML only</h3>
+          <p class="adds">Structure and content</p>
+          <p>Every page in plain HTML, with the browser's default fonts, links and buttons.</p>
+          <a class="go" href="html%20only/index.html">Open HTML version</a>
+        </li>
+        <li class="version">
+          <h3>With CSS</h3>
+          <p class="adds">Adds layout, color and type</p>
+          <p>The same pages with a navigation bar, banners, cards and buttons.</p>
+          <a class="go" href="with%20css/index.html">Open CSS version</a>
+        </li>
+        <li class="version">
+          <h3>With JavaScript</h3>
+          <p class="adds">Adds working tools</p>
+          <p>Convert PDF and Word files, and compress images and other files, right in your browser.</p>
+          <a class="go" href="with%20javascript/index.html">Open full version</a>
+        </li>
+      </ul>
+
+      <p class="note">Files you pick in the tools are processed on your device. Nothing is uploaded or emailed.</p>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>Ronian Dave Masadre</span>
+        <span>Web Programming Mastery</span>
+      </div>
+    </footer>
+  </body>
+</html>

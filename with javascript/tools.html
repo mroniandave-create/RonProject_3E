@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="File utility hub: PDF to Word, Word to PDF, image, video and file compression that run in your browser.">
+    <title>Tools | Ronian Dave Masadre</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="site.js" defer></script>
+</head>
+<body>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header id="top">
+        <h1>Ronian Dave Masadre</h1>
+        <p>Student, aspiring web developer, and builder of handy file tools.</p>
+
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="tools.html" aria-current="page">Tools</a></li>
+                <li><a href="schedule.html">Schedule</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+
+        <section aria-labelledby="tools-heading">
+            <h2 id="tools-heading">File Utility Hub</h2>
+            <p>Pick a file in any tool below. Everything runs inside your browser, so your files are never uploaded or emailed.</p>
+
+            <div class="card-grid">
+
+                <article id="pdf-to-word">
+                    <h3>PDF to Word</h3>
+                    <p>Extracts the text from a PDF and saves it as a DOCX file.</p>
+                    <form id="pdf-form">
+                        <p>
+                            <label for="pdf-input">PDF file (required)</label>
+                            <input type="file" id="pdf-input" name="pdf_input" accept=".pdf,application/pdf" required>
+                        </p>
+                        <p class="form-actions"><button type="submit">Convert to Word</button></p>
+                    </form>
+                    <p id="pdf-status" class="tool-status" role="status" aria-live="polite">No file converted yet.</p>
+                    <p id="pdf-download" class="tool-download"></p>
+                    <p class="tool-note">Text only. Images, tables and layout are not kept, and scanned PDFs cannot be read.</p>
+                </article>
+
+                <article id="word-to-pdf">
+                    <h3>Word to PDF</h3>
+                    <p>Copies the text of a DOCX file into a new PDF.</p>
+                    <form id="word-form">
+                        <p>
+                            <label for="word-input">DOCX file (required)</label>
+                            <input type="file" id="word-input" name="word_input" accept=".docx" required>
+                        </p>
+                        <p class="form-actions"><button type="submit">Convert to PDF</button></p>
+                    </form>
+                    <p id="word-status" class="tool-status" role="status" aria-live="polite">No file converted yet.</p>
+                    <p id="word-download" class="tool-download"></p>
+                    <p class="tool-note">Text only. Older .doc files must be saved as .docx first.</p>
+                </article>
+
+                <article id="image-compression">
+                    <h3>Image Size Compression</h3>
+                    <p>Makes a JPG or PNG smaller by lowering its quality and width.</p>
+                    <form id="image-form">
+                        <p>
+                            <label for="image-input">JPG or PNG image (required)</label>
+                            <input type="file" id="image-input" name="image_input" accept="image/jpeg,image/png" required>
+                        </p>
+                        <p>
+                            <label for="image-quality">Quality: <output id="quality-value" for="image-quality">70</output>%</label>
+                            <input type="range" id="image-quality" name="image_quality" min="10" max="100" value="70">
+                        </p>
+                        <p>
+                            <label for="image-width">Maximum width in pixels (required)</label>
+                            <input type="number" id="image-width" name="image_width" min="100" max="8000" value="1600" required>
+                        </p>
+                        <p class="form-actions"><button type="submit">Compress Image</button></p>
+                    </form>
+                    <p id="image-status" class="tool-status" role="status" aria-live="polite">No image compressed yet.</p>
+                    <p id="image-download" class="tool-download"></p>
+                    <p class="tool-note">The result is always a JPG. Transparent areas become white.</p>
+                </article>
+
+                <article id="zip-compression">
+                    <h3>General File Compression</h3>
+                    <p>Bundles one or more files into a single ZIP archive.</p>
+                    <form id="zip-form">
+                        <p>
+                            <label for="zip-input">Files (required)</label>
+                            <input type="file" id="zip-input" name="zip_input" multiple required>
+                        </p>
+                        <p class="form-actions"><button type="submit">Create ZIP</button></p>
+                    </form>
+                    <p id="zip-status" class="tool-status" role="status" aria-live="polite">No ZIP created yet.</p>
+                    <p id="zip-download" class="tool-download"></p>
+                    <p class="tool-note">Files that are already compressed, like JPG or MP4, will not shrink much.</p>
+                </article>
+
+                <article id="video-compression">
+                    <h3>Video Size Compression</h3>
+                    <p>Re-encodes a video at a lower resolution and bitrate to make the file smaller.</p>
+                    <form id="video-form">
+                        <p>
+                            <label for="video-input">Video file (required)</label>
+                            <input type="file" id="video-input" name="video_input" accept="video/*" required>
+                        </p>
+                        <p>
+                            <label for="video-height">Maximum height</label>
+                            <select id="video-height" name="video_height">
+                                <option value="360">360p (smallest)</option>
+                                <option value="480" selected>480p</option>
+                                <option value="720">720p</option>
+                                <option value="1080">1080p</option>
+                            </select>
+                        </p>
+                        <p>
+                            <label for="video-quality">Quality</label>
+                            <select id="video-quality" name="video_quality">
+                                <option value="600000">Low (smallest file)</option>
+                                <option value="1200000" selected>Medium</option>
+                                <option value="2500000">High</option>
+                            </select>
+                        </p>
+                        <p class="form-actions"><button type="submit">Compress Video</button></p>
+                    </form>
+                    <p id="video-status" class="tool-status" role="status" aria-live="polite">No video compressed yet.</p>
+                    <p id="video-download" class="tool-download"></p>
+                    <p class="tool-note">Works in real time: a 2-minute video takes about 2 minutes. Keep this tab open and visible while it runs.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <section aria-labelledby="formats-heading">
+            <h2 id="formats-heading">Supported Formats</h2>
+            <table>
+                <caption>File formats for each tool</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Tool</th>
+                        <th scope="col">Input Formats</th>
+                        <th scope="col">Output Format</th>
+                        <th scope="col">Maximum File Size</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">PDF to Word</th>
+                        <td>PDF</td>
+                        <td>DOCX</td>
+                        <td>Depends on your device</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Word to PDF</th>
+                        <td>DOCX</td>
+                        <td>PDF</td>
+                        <td>Depends on your device</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Image Compression</th>
+                        <td>JPG, JPEG, PNG</td>
+                        <td>JPG</td>
+                        <td>Depends on your device</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">File Compression</th>
+                        <td>Any file type</td>
+                        <td>ZIP</td>
+                        <td>Depends on your device</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Video Compression</th>
+                        <td>Any video your browser can play</td>
+                        <td>WebM or MP4</td>
+                        <td>Depends on your device</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Ronian Dave Masadre. All rights reserved.</p>
+        <address>
+         Email: <a href="mailto:mroniandave@gmail.com">mroniandave@gmail.com</a>
+        </address>
+        <p><a href="#top">Back to top</a></p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/docx@7.8.2/build/index.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="tools.js"></script>
+</body>
+</html>
